@@ -1,0 +1,17 @@
+<!-- PLAYER MODE (published copy only; inserted before </body> by sync.sh, after the deck's own script).
+     The deck runs inside the Sandia player, which shows the spoken text itself, so the deck's narration
+     panel is hidden and the slide takes the whole frame. The player counts pages, and here a page is one
+     logical stop, so __seek and __state are re-expressed in stops: __seek(k) opens stop k from its start
+     (its automatic phases then run as they do for a presenter), and __state() reports the current stop. -->
+<style>#np { display: none !important; } #fit { right: 0 !important; bottom: 0 !important; height: auto !important; }</style>
+<script>
+(function () {
+  var seekState = window.__seek;
+  window.__seek = function (k) {
+    var S = window.__stops;
+    seekState(S[Math.max(0, Math.min(S.length - 1, k))].m[0]);
+  };
+  window.__state = function () { return window.__stop(); };
+  dispatchEvent(new Event('resize'));
+})();
+</script>

@@ -9,10 +9,10 @@ A research discussion on measuring machine metacognition, here defined as how ac
 
 ## Use
 
-The deck is on the left and the text for each slide on the right, with Previous, Next and Replay buttons beneath the text. Clicking the slide, or pressing the right arrow, Space or PageDown, also advances, and the left arrow goes back. Each research question plays its question and demonstration from one press. R replays the current slide, F is fullscreen and ? shows the keys.
+The presentation runs in the same player as the Sandia talk: ▶ plays it with the spoken text beside the slides, ‹ › step one passage at a time, and the menu below jumps to any slide. The speed menu sets the pace. Each research question plays its question and demonstration as one page. `?embed=1` hides the page header and the full spoken text.
 
-Run locally by opening `public/index.html` in a browser. It is one self-contained file with its fonts inlined and makes no third-party requests.
+Run locally with any static server, for example `python3 -m http.server 8990 --directory public`.
 
 ## Files
 
-`public/index.html` is the whole site. `sync.sh` copies it from the final build in the project folder, changing the page title and inserting `web-additions.html` (the controls, and an `?embed=1` mode with a transparent background used by the Graystone site).
+`public/` is the whole site: the Sandia player (`index.html`, `player.js`, `player.css`, with `player.js` and `player.css` byte-identical to that talk's), `timeline.js` (built from Eric's spoken transcript, `24-SPEAKING-TRANSCRIPT.md` in the project folder, timed at 145 words per minute), and the stage (`deck/index.html`, the final build's deck in one self-contained file, with its narration panel hidden and its pages counted as the talk's 21 stops). `sync.sh` assembles it from `player-src/` and the final build.
